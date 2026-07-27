@@ -25,8 +25,7 @@ LLM Profiler is a purpose-built Burp Suite extension designed for deep testing o
 
 ## Installation
 
-1. Download the latest `LLMProfiler.jar` from the [Releases](https://github.com/yourusername/LLMProfiler/releases) section  
-   **or** compile it yourself (see below).
+1. Download the latest `LLMProfiler.jar` from the [Releases](https://github.com/prashtest247/LLMProfiler/releases/) section  
 
 2. Open Burp Suite → **Extensions** → **Installed** → **Add**
 
