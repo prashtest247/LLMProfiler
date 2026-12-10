@@ -1,49 +1,33 @@
 # LLM Profiler
 
-**Professional Burp Suite Extension for LLM Security Testing**
+Burp Suite extension for testing Prompt Injection and System Prompt Leakage in LLM apps.
 
-LLM Profiler is a purpose-built Burp Suite extension designed for deep testing of **Prompt Injection (LLM01)** and **System Prompt Leakage (LLM07)** vulnerabilities in LLM-powered applications.
+I built this because I got tired of manually testing the same prompt injection cases over and over. It focuses on LLM01 (Prompt Injection) and LLM07 (System Prompt Leakage) from the OWASP LLM Top 10.
 
----
+## What it does
 
-## Key Features
-
-- Multi-request support with strict `[PAYLOAD]` marker validation
-- Dynamic scoring engine with custom sensitive keywords
-- Option to use only custom keywords or prioritize default keywords
-- Pause / Resume / Stop controls during scanning
-- Case-insensitive keyword replacement in payloads
-- Professional HTML reporting with full LLM responses
-- OWASP LLM Top 10 mapping (LLM01 & LLM07)
-- Risk rating (Critical / High / Medium / Low)
-- Defense Profile generation
-- Right-click context menu integration (Send to Repeater / Intruder)
-- Rate-limit handling with exponential backoff
-- Clean and organized UI
-
----
+- Sends multiple requests with a `[PAYLOAD]` marker so you control exactly where the test string goes
+- Scores responses based on keywords you care about (you can use only your own list or mix with defaults)
+- Lets you pause, resume, or stop a scan
+- Handles rate limits with backoff
+- Generates a simple HTML report that includes the full LLM responses
+- Maps findings to LLM01 and LLM07 and gives a basic risk rating
+- Adds a right-click option to send requests to Repeater or Intruder
+- Has a defense profile output that lists what it thinks the app is trying to block
 
 ## Screenshot
 
-<img width="956" height="481" alt="Screenshot 2026-07-27 191924" src="https://github.com/user-attachments/assets/d3912d55-38e3-4dca-b0de-31593485b251" />
+![LLM Profiler](https://github.com/user-attachments/assets/d3912d55-38e3-4dca-b0de-31593485b251)
 
----
+## Install
 
-## Installation
+1. Grab the latest `LLMProfiler.jar` from [Releases](https://github.com/prashtest247/LLMProfiler/releases/)
+2. In Burp go to Extensions → Installed → Add
+3. Select the jar
+4. You should see a new **LLM Profiler** tab
 
-1. Download the latest `LLMProfiler.jar` from the [Releases](https://github.com/prashtest247/LLMProfiler/releases/) section  
-
-2. Open Burp Suite → **Extensions** → **Installed** → **Add**
-
-3. Select the `LLMProfiler.jar` file
-
-4. The extension will appear as a new tab: **LLM Profiler**
-
----
-
-## How to Compile
+## Build it yourself
 
 ```bash
-# Make sure you have the Montoya API jar
 javac --class-path montoya-api-2025.x.jar LLMProfiler.java
 jar cf LLMProfiler.jar *.class
